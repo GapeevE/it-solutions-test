@@ -7,8 +7,10 @@ import { ConfigEnv } from './config/config.env.schema.js';
 async function bootstrap() {
   const logger = new Logger('Bootstrap');
   const app = await NestFactory.create(AppModule);
-  const configService = app.get(ConfigService<ConfigEnv, true>)
-  await app.listen(configService.get('PORT', { infer: true }))
-  logger.log(`Listening on ${await app.getUrl()} (${configService.get('NODE_ENV', { infer: true })})`);
+  const configService = app.get(ConfigService<ConfigEnv, true>);
+  await app.listen(configService.get('PORT', { infer: true }));
+  logger.log(
+    `Listening on ${await app.getUrl()} (${configService.get('NODE_ENV', { infer: true })})`,
+  );
 }
 await bootstrap();

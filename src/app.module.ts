@@ -6,12 +6,12 @@ import { configEnvSchema } from './config/config.env.schema.js';
 
 @Module({
   imports: [
-    HealthModule, 
+    HealthModule,
     ConfigModule.forRoot({
       isGlobal: true,
       cache: true,
-      validationSchema: configEnvSchema
-    })
+      validationSchema: configEnvSchema,
+    }),
   ],
 })
 export class AppModule implements NestModule {

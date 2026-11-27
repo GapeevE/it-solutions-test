@@ -18,7 +18,10 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "db:up": "docker compose up -d --wait db",
+    "db:down": "docker compose down",
+    "db:psql": "docker compose exec db sh -c 'psql -U $POSTGRES_USER -d $POSTGRES_DB'"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
