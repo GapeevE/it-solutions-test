@@ -1,0 +1,157 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EducationForm {
+  FULL_TIME
+  PART_TIME
+  DISTANCE
+}
+
+enum EducationRank {
+  SSE
+  BACHELOR
+  MASTER
+  POSTGRADUATE
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum SkillType {
+  PROGRAMMING_LANGUAGE
+  MARKUP_LANGUAGE
+  FRAMEWORK
+  LIBRARY
+  DATABASE
+  TESTING
+  DEVOPS
+  SOFT_SKILL
+  PROJECT_MANAGEMENT
+  BUSINESS_ANALYSIS
+  TOOL
+  OTHER
+}
+
+enum ContactType {
+  VK
+  TELEGRAM
+  EMAIL
+  PHONE
+  MAX
+  OTHER
+}
+
+model Basic {
+  id String @id @default(uuid()) @db.Uuid
+  firstName String @db.VarChar(255)
+  lastName String @db.VarChar(255)
+  githubUrl String? @db.VarChar(1023)
+  birthDate DateTime @db.Date
+  education Education[]
+  works Work[]
+  contacts Contact[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Education {
+  id String @id @default(uuid()) @db.Uuid
+  specialty String @db.VarChar(255)
+  placeOfEducationId String @db.Uuid
+  placeOfEducation PlaceOfEducation @relation(fields: [placeOfEducationId], references: [id])
+  form EducationForm
+  startYear Int
+  endYear Int
+  rank EducationRank
+  basicId String @db.Uuid
+  basic Basic @relation(fields: [basicId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PlaceOfEducation {
+  id String @id @default(uuid()) @db.Uuid
+  name String @db.VarChar(255)
+  description String?
+  url String? @db.VarChar(1023)
+  educations Education[]
+}
+
+model Work {
+  id String @id @default(uuid()) @db.Uuid
+  position String @db.VarChar(255)
+  employerId String @db.Uuid
+  employer Employer @relation(fields: [employerId], references: [id])
+  startDate DateTime
+  endDate DateTime?
+  basicId String @db.Uuid
+  basic Basic @relation(fields: [basicId], references: [id], onDelete: Cascade)
+  experiences Experience[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Employer {
+  id String @id @default(uuid()) @db.Uuid
+  name String @db.VarChar(255)
+  description String?
+  url String? @db.VarChar(1023)
+  works Work[]
+}
+
+model Experience {
+  id String @id @default(uuid()) @db.Uuid
+  workId String @db.Uuid
+  work Work @relation(fields: [workId], references: [id], onDelete: Cascade)
+  productName String @db.VarChar(255) @map("product_name")
+  description String? @db.VarChar(255)
+  skills ExperienceSkill[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([workId])
+}
+
+model Skill {
+  id String @id @default(uuid()) @db.Uuid
+  name String @db.VarChar(255)
+  type SkillType
+  experiences ExperienceSkill[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([name, type])
+}
+
+model ExperienceSkill {
+  experienceId String @db.Uuid
+  skillId String @db.Uuid
+  level SkillLevel @default(BEGINNER)
+  experience Experience @relation(fields: [experienceId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  @@id([experienceId, skillId])
+}
+
+model Contact {
+  id String @id @default(uuid()) @db.Uuid
+  type ContactType
+  value String @db.VarChar(255)
+  basicId String @db.Uuid
+  basic Basic @relation(fields: [basicId], references: [id], onDelete: Cascade)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  @@unique([type, value])
+}
