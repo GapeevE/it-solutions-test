@@ -6,8 +6,6 @@ export class ProfileService {
     constructor(private prisma: PrismaService) {}
     
     async findOne(id: string) {
-        console.log(id)
-        console.log(111)
         const profile = await this.prisma.basic.findUnique({
             where: { id },
             include: {
@@ -37,5 +35,10 @@ export class ProfileService {
 
         if (!profile) throw new NotFoundException(`Profile ${id} not found`)
         return profile
+    }
+
+    async findAll() {
+        const profiles = await this.prisma.basic.findMany()
+        return profiles
     }
 }
