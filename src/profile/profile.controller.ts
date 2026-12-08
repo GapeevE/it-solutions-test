@@ -8,11 +8,11 @@ export class ProfileController {
 
   @Get(':id')
   findOne(@Param('id', { schema: z.uuid() }) id: string) {
-    return this.profileService.findOne(id)
+    return this.profileService.findOne(id);
   }
 
   @Get()
   findMany() {
-    return this.profileService.findAll()
+    return this.profileService.findAll();
   }
 }

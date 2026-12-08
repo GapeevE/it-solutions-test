@@ -20,9 +20,9 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
       autoSchemaFile: true,
-      sortSchema: true
+      sortSchema: true,
     }),
-    ProfileModule
+    ProfileModule,
   ],
 })
 export class AppModule implements NestModule {
