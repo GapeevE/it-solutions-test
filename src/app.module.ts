@@ -5,10 +5,11 @@ import { ConfigModule } from '@nestjs/config';
 import { configEnvSchema } from './config/config.env.schema.js';
 import { ProfileModule } from './profile/profile.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { GraphQLModule } from '@nestjs/graphql';
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 
 @Module({
   imports: [
-    ProfileModule,
     HealthModule,
     ConfigModule.forRoot({
       isGlobal: true,
@@ -16,6 +17,12 @@ import { PrismaModule } from './prisma/prisma.module.js';
       validationSchema: configEnvSchema,
     }),
     PrismaModule,
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: true,
+      sortSchema: true
+    }),
+    ProfileModule
   ],
 })
 export class AppModule implements NestModule {
