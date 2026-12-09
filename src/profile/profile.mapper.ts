@@ -8,7 +8,7 @@ import {
   ExperienceSkill,
   Employer,
   PlaceOfEducation,
-} from '../src/generated/prisma/client.js';
+} from '../generated/prisma/client.js';
 
 type ProfileWithRelations = Basic & {
   education: (Education & { placeOfEducation: PlaceOfEducation })[];

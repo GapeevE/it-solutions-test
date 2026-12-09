@@ -11,7 +11,7 @@ import {
   SkillLevel,
   SkillType,
   ContactType,
-} from '../src/generated/prisma/client.js';
+} from '../generated/prisma/client.js';
 
 registerEnumType(EducationForm, { name: 'EducationForm' });
 registerEnumType(EducationRank, { name: 'EducationRank' });
