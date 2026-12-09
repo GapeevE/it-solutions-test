@@ -6,7 +6,14 @@ import { configEnvSchema } from './config/config.env.schema.js';
 import { ProfileModule } from './profile/profile.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { GraphQLModule } from '@nestjs/graphql';
-import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import {
+  ApolloDriver,
+  ApolloDriverConfig,
+} from '@nestjs/apollo';
+
+import {
+  ApolloServerPluginLandingPageLocalDefault,
+} from '@apollo/server/plugin/landingPage/default';
 import { DataloaderModule } from './dataloader/dataloader.module.js';
 import { ContactsRepository } from './profile/repositories/contacts.repository.js';
 import { createContactsLoader } from './dataloader/contacts.loader.js';
@@ -27,6 +34,14 @@ import { createContactsLoader } from './dataloader/contacts.loader.js';
       useFactory: (contactsRepository: ContactsRepository) => ({
         autoSchemaFile: true,
         sortSchema: true,
+        introspection: true,
+        csrfPrevention: true,
+        plugins: [
+          ApolloServerPluginLandingPageLocalDefault({
+            embed: true,
+          }),
+        ],
+
         context: () => ({
           contactsLoader: createContactsLoader(contactsRepository),
         }),
