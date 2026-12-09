@@ -22,6 +22,7 @@ import { createContactsLoader } from './dataloader/contacts.loader.js';
     PrismaModule,
     GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
+      imports: [ProfileModule],
       inject: [ContactsRepository],
       useFactory: (contactsRepository: ContactsRepository) => ({
         autoSchemaFile: true,

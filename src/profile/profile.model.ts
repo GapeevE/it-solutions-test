@@ -48,7 +48,7 @@ export class Experience {
   @Field()
   productName: string;
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   description: string | null;
 
   @Field(() => [ExperienceSkill])
@@ -69,10 +69,10 @@ export class Employer {
   @Field()
   name: string;
 
-  @Field({ nullable: true })
+  @Field(() => String,{ nullable: true })
   description: string | null;
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   url: string | null;
 }
 
@@ -111,10 +111,10 @@ export class PlaceOfEducation {
   @Field()
   name: string;
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   description: string | null;
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   url: string | null;
 }
 
@@ -177,7 +177,7 @@ export class Profile {
   @Field()
   lastName: string;
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   githubUrl: string | null;
 
   @Field(() => GraphQLISODateTime)
