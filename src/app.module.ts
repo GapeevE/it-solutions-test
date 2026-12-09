@@ -43,7 +43,9 @@ import { createContactsLoader } from './dataloader/contacts.loader.js';
         ],
 
         context: () => ({
-          contactsLoader: createContactsLoader(contactsRepository),
+          loaders: {
+            contactsLoader: createContactsLoader(contactsRepository),
+          },
         }),
       }),
     }),
