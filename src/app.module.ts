@@ -7,6 +7,9 @@ import { ProfileModule } from './profile/profile.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+import { DataloaderModule } from './dataloader/dataloader.module.js';
+import { ContactsRepository } from './profile/repositories/contacts.repository.js';
+import { createContactsLoader } from './dataloader/contacts.loader.js';
 
 @Module({
   imports: [
@@ -17,12 +20,19 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
       validationSchema: configEnvSchema,
     }),
     PrismaModule,
-    GraphQLModule.forRoot<ApolloDriverConfig>({
+    GraphQLModule.forRootAsync<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: true,
-      sortSchema: true,
+      inject: [ContactsRepository],
+      useFactory: (contactsRepository: ContactsRepository) => ({
+        autoSchemaFile: true,
+        sortSchema: true,
+        context: () => ({
+          contactsLoader: createContactsLoader(contactsRepository),
+        }),
+      }),
     }),
     ProfileModule,
+    DataloaderModule,
   ],
 })
 export class AppModule implements NestModule {

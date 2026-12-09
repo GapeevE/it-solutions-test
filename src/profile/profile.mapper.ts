@@ -18,7 +18,6 @@ type ProfileWithRelations = Basic & {
       skills: (ExperienceSkill & { skill: Skill })[];
     })[];
   })[];
-  contacts: Contact[];
 };
 
 export const placeOfEducationMapper = (place: PlaceOfEducation) => ({
@@ -118,8 +117,7 @@ export const profileMapper = (profile: ProfileWithRelations) => ({
   createdAt: profile.createdAt,
   updatedAt: profile.updatedAt,
   education: educationMapper(profile.education),
-  works: worksMapper(profile.works),
-  contacts: contactsMapper(profile.contacts),
+  works: worksMapper(profile.works)
 });
 
 export const profilesMapper = (

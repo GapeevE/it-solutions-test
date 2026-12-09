@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
-import { ProfileRepository } from './profile.repository.js';
-import { profileMapper, profilesMapper } from './profile.mapper.js';
+import { ProfileRepository } from '../repositories/profile.repository.js';
+import { profileMapper, profilesMapper } from '../profile.mapper.js';
 
 @Injectable()
 export class ProfileService {

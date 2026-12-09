@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { PrismaService } from '../../prisma/prisma.service.js';
 
 @Injectable()
 export class ProfileRepository {
@@ -28,8 +28,7 @@ export class ProfileRepository {
           orderBy: {
             startDate: 'desc',
           },
-        },
-        contacts: true,
+        }
       },
     });
   }
